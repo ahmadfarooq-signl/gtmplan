@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Farooq — Master GTM Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700&family=Caveat:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#0A0A0A;color:#F5F0E8;font-family:'Inter',sans-serif;min-height:100vh;}
+.nav{background:#0A0A0A;border-bottom:1px solid #FF4500;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100;}
+.wm{display:flex;align-items:baseline;}
+.wm-a{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#F5F0E8;}
+.wm-b{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#FF4500;margin-left:6px;}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap;}
+.nl{background:#0A0A0A;border:1px solid #FF4500;color:#FF4500;padding:6px 14px;font-size:11px;cursor:pointer;font-family:'JetBrains Mono',monospace;border-radius:4px;transition:all 0.15s;}
+.nl:hover,.nl.active{background:#FF4500;color:#0A0A0A;}
+.section{display:none;padding:36px 28px;max-width:1100px;}
+.section.active{display:block;}
+.stag{font-family:'JetBrains Mono',monospace;font-size:10px;color:#FF4500;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+.stitle{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:#F5F0E8;margin-bottom:10px;line-height:1.1;}
+.ssub{font-size:14px;color:#F5F0E8;line-height:1.7;margin-bottom:32px;max-width:580px;}
+.divider{height:1px;background:#FF4500;margin:28px 0;opacity:0.25;}
+.card{border:1px solid rgba(255,69,0,0.35);border-radius:8px;padding:24px;margin-bottom:16px;}
+.card-hi{border-color:#FF4500;}
+.clabel{font-family:'JetBrains Mono',monospace;font-size:10px;color:#FF4500;letter-spacing:1px;margin-bottom:12px;}
+.ctitle{font-size:16px;font-weight:500;color:#F5F0E8;margin-bottom:8px;}
+.cbody{font-size:13px;color:#F5F0E8;line-height:1.7;}
+.row{display:flex;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(255,69,0,0.15);gap:16px;}
+.row:last-child{border-bottom:none;}
+.rl{font-family:'JetBrains Mono',monospace;font-size:10px;color:#FF4500;flex-shrink:0;width:96px;padding-top:2px;}
+.rv{font-size:13px;color:#F5F0E8;line-height:1.6;flex:1;}
+.rv-accent{color:#FF4500;}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,69,0,0.2);border-radius:8px;overflow:hidden;margin-bottom:24px;}
+.mcell{background:#0A0A0A;padding:20px 18px;}
+.mnum{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:500;color:#FF4500;}
+.mlabel{font-size:12px;color:#F5F0E8;margin-top:6px;line-height:1.4;}
+.pill{font-family:'JetBrains Mono',monospace;font-size:10px;color:#FF4500;background:rgba(255,69,0,0.1);border:1px solid rgba(255,69,0,0.3);padding:3px 8px;border-radius:4px;display:inline-block;margin-right:4px;margin-bottom:4px;}
+.btn{background:transparent;border:1px solid #FF4500;color:#FF4500;padding:10px 22px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all 0.15s;}
+.btn:hover{background:#FF4500;color:#0A0A0A;}
+.btn-ghost{background:transparent;border:1px solid rgba(255,69,0,0.35);color:#F5F0E8;padding:10px 22px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all 0.15s;margin-left:10px;}
+.btn-ghost:hover{border-color:#FF4500;color:#FF4500;}
+.dot-bg{background-image:radial-gradient(circle,rgba(255,69,0,0.12) 1px,transparent 1px);background-size:28px 28px;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.bl{border-left:2px solid #FF4500;padding-left:18px;margin-bottom:22px;}
+.tl{display:flex;flex-direction:column;}
+.tl-item{display:flex;gap:16px;padding-bottom:20px;position:relative;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{width:8px;height:8px;border-radius:50%;background:#FF4500;flex-shrink:0;margin-top:4px;}
+.tl-line{position:absolute;left:3px;top:12px;bottom:0;width:1px;background:rgba(255,69,0,0.2);}
+.tl-item:last-child .tl-line{display:none;}
+.tl-title{font-size:13px;font-weight:500;color:#F5F0E8;margin-bottom:4px;}
+.tl-body{font-size:12px;color:#F5F0E8;line-height:1.6;}
+.tl-time{color:#FF4500;font-family:'JetBrains Mono',monospace;}
+.hcheck{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,69,0,0.1);}
+.hcheck:last-child{border-bottom:none;}
+.cbox{width:16px;height:16px;border:1px solid rgba(255,69,0,0.4);border-radius:3px;flex-shrink:0;}
+.cbox-done{background:rgba(255,69,0,0.15);border-color:#FF4500;}
+.tw{border:1px solid rgba(255,69,0,0.3);border-radius:8px;overflow:hidden;}
+.tr{display:grid;padding:12px 16px;border-bottom:1px solid rgba(255,69,0,0.1);font-size:12px;color:#F5F0E8;}
+.tr:last-child{border-bottom:none;}
+.th-row{background:rgba(255,69,0,0.08);font-family:'JetBrains Mono',monospace;font-size:10px;color:#FF4500;letter-spacing:1px;}
+.td-key{color:#FF4500;font-family:'JetBrains Mono',monospace;}
+.hi{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,69,0,0.1);}
+.hi:last-child{border-bottom:none;}
+.hdot{width:8px;height:8px;border-radius:50%;background:rgba(255,69,0,0.2);border:1px solid rgba(255,69,0,0.3);flex-shrink:0;}
+.sc-row{display:flex;border-bottom:1px solid rgba(255,69,0,0.1);}
+.sc-row:last-child{border-bottom:none;}
+.sc-key{font-family:'JetBrains Mono',monospace;font-size:11px;color:#FF4500;width:110px;flex-shrink:0;padding:11px 0;}
+.sc-val{font-size:12px;color:#F5F0E8;padding:11px 0;flex:1;line-height:1.5;}
+.status-green{padding:10px 16px;border-radius:6px;border:1px solid rgba(29,158,117,0.5);background:rgba(29,158,117,0.08);font-size:12px;color:#1D9E75;font-family:'JetBrains Mono',monospace;display:inline-block;margin-right:8px;margin-bottom:8px;}
+.status-yellow{padding:10px 16px;border-radius:6px;border:1px solid rgba(255,165,0,0.5);background:rgba(255,165,0,0.08);font-size:12px;color:#FFA500;font-family:'JetBrains Mono',monospace;display:inline-block;margin-right:8px;margin-bottom:8px;}
+.status-red{padding:10px 16px;border-radius:6px;border:1px solid rgba(255,69,0,0.5);background:rgba(255,69,0,0.08);font-size:12px;color:#FF4500;font-family:'JetBrains Mono',monospace;display:inline-block;margin-right:8px;margin-bottom:8px;}
+.pipeline-step{padding:8px 14px;border:1px solid rgba(255,69,0,0.3);border-radius:6px;font-size:12px;color:#F5F0E8;font-family:'JetBrains Mono',monospace;display:inline-block;}
+.pipeline-step-active{border-color:#FF4500;color:#FF4500;}
+.pipeline-arrow{color:#FF4500;font-size:12px;display:inline-block;margin:0 6px;vertical-align:middle;}
+.price{font-family:'JetBrains Mono',monospace;font-size:32px;color:#FF4500;}
+.price-small{font-size:14px;color:#F5F0E8;}
+.ob-folder{font-family:'JetBrains Mono',monospace;font-size:12px;color:#F5F0E8;padding:5px 0;border-bottom:1px solid rgba(255,69,0,0.08);}
+.ob-folder:last-child{border-bottom:none;}
+.ob-key{color:#FF4500;}
+.ob-indent{padding-left:20px;font-size:11px;color:#F5F0E8;}
+.manifesto{padding:28px;border:1px solid #FF4500;border-radius:8px;text-align:center;margin-top:8px;}
+.footer{border-top:1px solid rgba(255,69,0,0.2);padding:16px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+@media(max-width:680px){
+  .two-col,.three-col,.mgrid{grid-template-columns:1fr;}
+  .stitle{font-size:28px;}
+  .nav{padding:12px 16px;}
+  .section{padding:24px 16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="wm"><span class="wm-a">Ahmad</span><span class="wm-b">Farooq</span></div>
+  <div class="nav-links">
+    <button class="nl active" onclick="show('home',this)">home</button>
+    <button class="nl" onclick="show('vision',this)">vision</button>
+    <button class="nl" onclick="show('goals',this)">goals</button>
+    <button class="nl" onclick="show('curriculum',this)">curriculum</button>
+    <button class="nl" onclick="show('day',this)">daily OS</button>
+    <button class="nl" onclick="show('habits',this)">habits</button>
+    <button class="nl" onclick="show('brand',this)">brand</button>
+    <button class="nl" onclick="show('linkedin',this)">linkedin</button>
+    <button class="nl" onclick="show('website',this)">website</button>
+    <button class="nl" onclick="show('offers',this)">offers</button>
+    <button class="nl" onclick="show('product',this)">product</button>
+    <button class="nl" onclick="show('obsidian',this)">obsidian</button>
+    <button class="nl" onclick="show('engine',this)">master engine</button>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="s-home" class="section active dot-bg">
+  <div style="max-width:600px;padding:40px 0 32px;">
+    <div class="pill">GTM Engineer · Lahore, PK</div>
+    <div style="margin-top:20px;">
+      <div style="font-family:'Playfair Display',serif;font-size:52px;font-weight:700;color:#F5F0E8;line-height:1.05;">The Master</div>
+      <div style="font-family:'Playfair Display',serif;font-size:52px;font-weight:700;color:#F5F0E8;line-height:1.05;">GTM Engine</div>
+      <div style="font-family:'Caveat',cursive;font-size:34px;color:#FF4500;margin-top:6px;">by Ahmad Farooq</div>
+    </div>
+    <p style="font-size:15px;color:#F5F0E8;line-height:1.8;margin-top:20px;margin-bottom:28px;">Every system. Every trigger. Every failure protocol. One document. Check this page in 2 minutes to know if your life machine is running or broken.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <button class="btn" onclick="show('engine',document.querySelectorAll('.nl')[12])">view master engine →</button>
+      <button class="btn-ghost" onclick="show('goals',document.querySelectorAll('.nl')[2])">check goals</button>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="mgrid">
+    <div class="mcell"><div class="mnum">$10k</div><div class="mlabel">Year 1 monthly revenue target</div></div>
+    <div class="mcell"><div class="mnum">500</div><div class="mlabel">LinkedIn followers by day 90</div></div>
+    <div class="mcell"><div class="mnum">60d</div><div class="mlabel">To land first paying client</div></div>
+    <div class="mcell"><div class="mnum">3–4w</div><div class="mlabel">GTM Brief MVP build timeline</div></div>
+    <div class="mcell"><div class="mnum">20</div><div class="mlabel">Cold DMs per day minimum</div></div>
+    <div class="mcell"><div class="mnum">4hrs</div><div class="mlabel">Deep work daily minimum</div></div>
+  </div>
+</div>
+
+<!-- VISION -->
+<div id="s-vision" class="section">
+  <div class="stag">// section 01</div>
+  <div class="stitle">Long-term vision</div>
+  <div class="ssub">Who you are becoming in 5 years. Your north star. The identity everything else is built around.</div>
+  <div class="bl">
+    <div style="font-family:'Playfair Display',serif;font-size:22px;color:#F5F0E8;line-height:1.5;">In 5 years, you are the person founders call when their back is against the wall. Not a specialist. An operator-builder.</div>
+  </div>
+  <div class="two-col" style="margin-bottom:24px;">
+    <div class="card"><div class="clabel">// identity</div><div class="ctitle">The Operator-Builder</div><div class="cbody">Consultant · GTM engineer · product builder · systems thinker. You understand the full stack of a business.</div></div>
+    <div class="card"><div class="clabel">// north star metric</div><div class="ctitle">Monthly Revenue Generated</div><div class="cbody">Check on the 1st of every month. Above target = push. Below = diagnose one constraint and fix it.</div></div>
+    <div class="card"><div class="clabel">// revenue trajectory</div><div class="ctitle">Year 1 · 2 · 5</div><div class="cbody">$10k/month by month 12. $25k/month by month 24. $100k/month by month 60.</div></div>
+    <div class="card"><div class="clabel">// perception</div><div class="ctitle">"The person we call in a crisis"</div><div class="cbody">Go-to consultant on GTM, strategy, and growth. Not a specialist — a full-stack operator.</div></div>
+  </div>
+  <div class="divider"></div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;">
+    <div class="clabel" style="margin:14px 0 4px;">// monthly north star check · 1st of month · 10 min</div>
+    <div class="row"><div class="rl">trigger</div><div class="rv">Calendar block · 1st of month · 10:00 AM · non-negotiable</div></div>
+    <div class="row"><div class="rl">input</div><div class="rv">MRG number · inbound count · hours per pillar this month</div></div>
+    <div class="row"><div class="rl">output</div><div class="rv">One line: on track or off track + one corrective action</div></div>
+    <div class="row"><div class="rl">recovery</div><div class="rv">Miss 2 months → re-read vision page · adjust one pillar only · never restart everything</div></div>
+  </div>
+</div>
+
+<!-- GOALS -->
+<div id="s-goals" class="section">
+  <div class="stag">// section 02</div>
+  <div class="stitle">5 goals</div>
+  <div class="ssub">3 tiers · every one measured · weekly review every Sunday 6 PM · kill only on data not feeling.</div>
+  <div class="card card-hi">
+    <div class="clabel">// goal 01 · primary</div>
+    <div class="ctitle">Land first paying client · $500 minimum · 60 days</div>
+    <div style="margin-top:12px;">
+      <div class="row"><div class="rl">weekly</div><div class="rv">20 cold DMs/day · 5 days/week · GTM audit offer</div></div>
+      <div class="row"><div class="rl">on track</div><div class="rv">3+ replies per week from cold outreach</div></div>
+      <div class="row"><div class="rl">off track</div><div class="rv">0 replies after 100 DMs → rewrite the message not the goal</div></div>
+      <div class="row"><div class="rl">kill rule</div><div class="rv rv-accent">Never kill. This funds everything else.</div></div>
+    </div>
+  </div>
+  <div class="card"><div class="clabel">// goal 02 · revenue</div><div class="ctitle">$3,000/month · consulting + product · 90 days</div><div style="margin-top:10px;"><div class="row"><div class="rl">weekly</div><div class="rv">Close 1 new client or upsell existing · track pipeline weekly</div></div><div class="row"><div class="rl">kill rule</div><div class="rv">Never kill · adjust timeline only if offer needs repositioning</div></div></div></div>
+  <div class="card"><div class="clabel">// goal 03 · product</div><div class="ctitle">GTM Brief · MVP live · 10 real users · 60 days</div><div style="margin-top:10px;"><div class="row"><div class="rl">weekly</div><div class="rv">Week 1-3 build · Week 4 launch · Week 5-8 market daily</div></div><div class="row"><div class="rl">kill rule</div><div class="rv">0 signups after 30 days of real marketing → reposition offer · never rebuild</div></div></div></div>
+  <div class="card"><div class="clabel">// goal 04 · audience</div><div class="ctitle">LinkedIn · 500 followers · 1 inbound DM/week · 90 days</div><div style="margin-top:10px;"><div class="row"><div class="rl">weekly</div><div class="rv">3 posts/week · 10 comments/day · 10 connections/day</div></div><div class="row"><div class="rl">kill rule</div><div class="rv">Never kill · slow if client work demands · never stop fully</div></div></div></div>
+  <div class="card"><div class="clabel">// goal 05 · structure</div><div class="ctitle">Daily system running 30 consecutive days</div><div style="margin-top:10px;"><div class="row"><div class="rl">weekly</div><div class="rv">Daily dashboard check · Sunday review · never miss twice</div></div><div class="row"><div class="rl">kill rule</div><div class="rv">Never kill · reset streak counter · never reset the system itself</div></div></div></div>
+  <div class="divider"></div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;">
+    <div class="clabel" style="margin:14px 0 4px;">// weekly review · Sunday 6:00 PM · 20 minutes</div>
+    <div class="row"><div class="rl">trigger</div><div class="rv">Sunday 6:00 PM · calendar block · non-negotiable</div></div>
+    <div class="row"><div class="rl">input</div><div class="rv">Dashboard open · all 5 goal metrics visible</div></div>
+    <div class="row"><div class="rl">output</div><div class="rv">One sentence per goal: on track or off track + one corrective action</div></div>
+    <div class="row"><div class="rl">kill rule</div><div class="rv">Kill only when 30 real data points prove the premise wrong · never on feeling</div></div>
+  </div>
+</div>
+
+<!-- CURRICULUM -->
+<div id="s-curriculum" class="section">
+  <div class="stag">// section 03</div>
+  <div class="stitle">Personal curriculum</div>
+  <div class="ssub">One primary subject per month. One resource. Applied to real work. Done = finished AND applied once in real work.</div>
+  <div class="tw" style="margin-bottom:24px;">
+    <div class="tr th-row" style="grid-template-columns:72px 150px 190px 1fr;">
+      <div>month</div><div>subject</div><div>resource</div><div>done when</div>
+    </div>
+    <div class="tr" style="grid-template-columns:72px 150px 190px 1fr;"><div class="td-key">April</div><div>GTM thinking</div><div>Obviously Awesome</div><div>Write positioning in one sentence from memory</div></div>
+    <div class="tr" style="grid-template-columns:72px 150px 190px 1fr;"><div class="td-key">April+</div><div>Cold outreach</div><div>Cold Email Manifesto</div><div>100 DMs sent using the framework</div></div>
+    <div class="tr" style="grid-template-columns:72px 150px 190px 1fr;"><div class="td-key">May</div><div>Sales + closing</div><div>Never Split Difference</div><div>3 real or practice sales calls run</div></div>
+    <div class="tr" style="grid-template-columns:72px 150px 190px 1fr;"><div class="td-key">May+</div><div>User psychology</div><div>Influence — Cialdini</div><div>Name all 6 principles with real examples</div></div>
+    <div class="tr" style="grid-template-columns:72px 150px 190px 1fr;"><div class="td-key">June</div><div>Marketing</div><div>This is Marketing</div><div>Apply one principle to real client situation</div></div>
+    <div class="tr" style="grid-template-columns:72px 150px 190px 1fr;"><div class="td-key">June+</div><div>Offer design</div><div>$100M Offers</div><div>Rewrite consulting offer using his framework</div></div>
+    <div class="tr" style="grid-template-columns:72px 150px 190px 1fr;"><div class="td-key">July</div><div>Philosophy</div><div>Meditations</div><div>Journal one Stoic principle weekly for a month</div></div>
+    <div class="tr" style="grid-template-columns:72px 150px 190px 1fr;"><div class="td-key">July+</div><div>Creative thinking</div><div>Technique for Ideas</div><div>Use 5-step process on one real problem</div></div>
+  </div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;">
+    <div class="clabel" style="margin:14px 0 4px;">// curriculum operating system</div>
+    <div class="row"><div class="rl">notes</div><div class="rv">Obsidian · one page per book · one sentence per chapter · Sunday spaced repetition review</div></div>
+    <div class="row"><div class="rl">catch-up</div><div class="rv">Never restart · compress to 30 pages/day · finish before moving to next subject</div></div>
+    <div class="row"><div class="rl">add rule</div><div class="rv">Only after current primary is finished AND applied once in real work</div></div>
+    <div class="row"><div class="rl">spaced rep</div><div class="rv">Every Sunday open Obsidian · read only your chapter sentences · write one application line</div></div>
+  </div>
+</div>
+
+<!-- DAILY OS -->
+<div id="s-day" class="section">
+  <div class="stag">// section 04</div>
+  <div class="stitle">Daily structure</div>
+  <div class="ssub">5 prayers as architecture. Every block justified by neuroscience. The day is a machine with automatic triggers.</div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:20px 24px;margin-bottom:24px;">
+    <div class="tl">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div><div class="tl-title"><span class="tl-time">5:00 AM</span> · Wake + Fajr prayer</div><div class="tl-body">Alarm in another room · pray by 5:15 AM · 5 min silence · no phone · boot sequence begins</div></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div><div class="tl-title"><span class="tl-time">5:30 AM</span> · Deep work block · 3 hours</div><div class="tl-body">Client work · cold outreach · GTM Brief building · one task written before starting · phone in bedroom</div></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div><div class="tl-title"><span class="tl-time">8:30 AM</span> · Break + movement · 30 min</div><div class="tl-body">Walk outside · water · no screens · brain consolidation window</div></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div><div class="tl-title"><span class="tl-time">9:00 AM</span> · Learning block · 90 min</div><div class="tl-body">Current curriculum book · Obsidian notes open · hard stop at 10:30 regardless of chapter position</div></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div><div class="tl-title"><span class="tl-time">10:30 AM</span> · LinkedIn + outreach · 30 min</div><div class="tl-body">Cold DMs · comments · connection requests · follow-ups · same sequence every day</div></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div><div class="tl-title"><span class="tl-time">1:30 PM</span> · Zuhr prayer · congregation</div><div class="tl-body">Hard stop on morning work · transition to afternoon</div></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div><div class="tl-title"><span class="tl-time">3:00 PM</span> · Content block · 2 hours</div><div class="tl-body">LinkedIn posts · DM follow-ups · client proposals · product marketing</div></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div><div class="tl-title"><span class="tl-time">5:00 PM</span> · Asr prayer · hard stop</div><div class="tl-body">Close all work tabs · personal time begins · no new work after this prayer</div></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div><div class="tl-title"><span class="tl-time">5:00–6:15 PM</span> · Personal time</div><div class="tl-body">Walk · family · chess · Duolingo · earned rest · offline</div></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div><div class="tl-title"><span class="tl-time">6:15 PM</span> · Maghrib prayer</div><div class="tl-body">Evening begins · congregation where possible</div></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div><div class="tl-title"><span class="tl-time">6:30 PM</span> · Evening strategic block · 90 min</div><div class="tl-body">Planning · secondary curriculum · weekly review on Sundays · thinking time</div></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div><div class="tl-title"><span class="tl-time">8:00 PM</span> · Isha prayer</div><div class="tl-body">Day is functionally over after this prayer</div></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div><div class="tl-title"><span class="tl-time">8:30–10:30 PM</span> · Wind-down</div><div class="tl-body">Series · reading · family · chess · Instagram allowed here only · no games after 10:30 PM</div></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-line"></div><div><div class="tl-title"><span class="tl-time">10:30 PM</span> · Shutdown sequence · 15 min</div><div class="tl-body">Dashboard update · win log · tomorrow's one task · phone to another room · sleep by 11:00 PM</div></div></div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="card"><div class="clabel">// failure recovery</div><div class="ctitle">Missed a morning?</div><div class="cbody">Do not try to recover lost hours. The next prayer is your restart trigger. The system does not require a perfect day to keep running.</div></div>
+    <div class="card"><div class="clabel">// launch gate rule</div><div class="ctitle">One project at a time</div><div class="cbody">Deep work block is for the current project only. New ideas go to Obsidian ideas folder. They wait until current project hits 30-day marketing minimum.</div></div>
+  </div>
+</div>
+
+<!-- HABITS -->
+<div id="s-habits" class="section">
+  <div class="stag">// section 05</div>
+  <div class="stitle">Habit stack</div>
+  <div class="ssub">10 habits maximum. 5 prayers. 5 compounding. Environment designed today. Never miss twice law.</div>
+  <div class="clabel" style="margin-bottom:12px;">// tier 1 — non-negotiables · 5 prayers</div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;margin-bottom:20px;">
+    <div class="hcheck"><div class="cbox cbox-done"></div><div style="font-size:13px;color:#F5F0E8;">Fajr prayer · 5:15 AM · alarm in another room · forces you to stand</div></div>
+    <div class="hcheck"><div class="cbox cbox-done"></div><div style="font-size:13px;color:#F5F0E8;">Zuhr prayer · 1:30 PM · congregation</div></div>
+    <div class="hcheck"><div class="cbox cbox-done"></div><div style="font-size:13px;color:#F5F0E8;">Asr prayer · 5:00 PM · hard stop all work</div></div>
+    <div class="hcheck"><div class="cbox cbox-done"></div><div style="font-size:13px;color:#F5F0E8;">Maghrib prayer · 6:15 PM · congregation where possible</div></div>
+    <div class="hcheck"><div class="cbox cbox-done"></div><div style="font-size:13px;color:#F5F0E8;">Isha prayer · 8:00 PM · day functionally done</div></div>
+  </div>
+  <div class="clabel" style="margin-bottom:12px;">// tier 2 — compounding habits · 5 habits</div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;margin-bottom:24px;">
+    <div class="hcheck"><div class="cbox"></div><div style="font-size:13px;color:#F5F0E8;">One Obsidian note · trigger: closing laptop 8:30 AM</div></div>
+    <div class="hcheck"><div class="cbox"></div><div style="font-size:13px;color:#F5F0E8;">8 glasses water · one before each prayer · bottle on desk always full</div></div>
+    <div class="hcheck"><div class="cbox"></div><div style="font-size:13px;color:#F5F0E8;">10 min walk after Asr · no phone · outside only</div></div>
+    <div class="hcheck"><div class="cbox"></div><div style="font-size:13px;color:#F5F0E8;">Dashboard update · 10:30 PM shutdown · 5 minutes maximum</div></div>
+    <div class="hcheck"><div class="cbox"></div><div style="font-size:13px;color:#F5F0E8;">Daily win log · one real completion written before sleep</div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="clabel" style="margin-bottom:12px;">// environment design — do these today</div>
+  <div class="two-col" style="margin-bottom:24px;">
+    <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;">
+      <div class="row"><div class="rl">action 1</div><div class="rv">Charger out of bedroom permanently · tonight</div></div>
+      <div class="row"><div class="rl">action 2</div><div class="rv">Buy cheap alarm clock · phone alarm = Instagram access</div></div>
+      <div class="row"><div class="rl">action 3</div><div class="rv">Instagram to page 3 · all notifications off · 30 min screen time limit</div></div>
+    </div>
+    <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;">
+      <div class="row"><div class="rl">action 4</div><div class="rv">Games to folder labeled "5 PM only"</div></div>
+      <div class="row"><div class="rl">action 5</div><div class="rv">Home screen: Obsidian only · everything else in folders</div></div>
+      <div class="row"><div class="rl">action 6</div><div class="rv">LinkedIn notifications: replies only · all others off</div></div>
+    </div>
+  </div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;">
+    <div class="clabel" style="margin:14px 0 4px;">// never miss twice law</div>
+    <div class="row"><div class="rl">miss once</div><div class="rv">Acceptable · log it · no guilt · tomorrow starts fresh</div></div>
+    <div class="row"><div class="rl">miss twice</div><div class="rv">Red flag · open dashboard · identify which single habit broke first</div></div>
+    <div class="row"><div class="rl">miss three</div><div class="rv">Full reset: re-read vision · re-read goals · restart tomorrow · no catch-up sessions</div></div>
+  </div>
+</div>
+
+<!-- BRAND -->
+<div id="s-brand" class="section">
+  <div class="stag">// section 06</div>
+  <div class="stitle">Personal brand</div>
+  <div class="ssub">One identity. Every surface. Every post. Every DM. Every page. Consistent or invisible.</div>
+  <div class="bl">
+    <div style="font-family:'Playfair Display',serif;font-size:22px;color:#F5F0E8;line-height:1.5;">I help early-stage founders get their first 100 customers by building GTM systems that run without them.</div>
+  </div>
+  <div class="three-col" style="margin-bottom:24px;">
+    <div class="card"><div class="clabel">// word 01</div><div class="ctitle">Systematic</div><div class="cbody">You think in systems. Every piece of advice has a framework behind it.</div></div>
+    <div class="card"><div class="clabel">// word 02</div><div class="ctitle">Unfiltered</div><div class="cbody">No fluff. Raw honesty. You say what you actually think.</div></div>
+    <div class="card"><div class="clabel">// word 03</div><div class="ctitle">Sharp</div><div class="cbody">Clarity over complexity. One sentence beats ten every time.</div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="clabel" style="margin-bottom:16px;">// color palette</div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:24px;">
+    <div style="text-align:center;"><div style="width:52px;height:52px;background:#0A0A0A;border:1px solid rgba(255,69,0,0.4);border-radius:6px;"></div><div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#FF4500;margin-top:6px;">#0A0A0A</div><div style="font-size:10px;color:#F5F0E8;margin-top:2px;">primary bg</div></div>
+    <div style="text-align:center;"><div style="width:52px;height:52px;background:#F5F0E8;border-radius:6px;"></div><div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#FF4500;margin-top:6px;">#F5F0E8</div><div style="font-size:10px;color:#F5F0E8;margin-top:2px;">warm white</div></div>
+    <div style="text-align:center;"><div style="width:52px;height:52px;background:#FF4500;border-radius:6px;"></div><div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#FF4500;margin-top:6px;">#FF4500</div><div style="font-size:10px;color:#F5F0E8;margin-top:2px;">accent only</div></div>
+    <div style="text-align:center;"><div style="width:52px;height:52px;background:#1A1A1A;border:1px solid rgba(255,69,0,0.3);border-radius:6px;"></div><div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#FF4500;margin-top:6px;">#1A1A1A</div><div style="font-size:10px;color:#F5F0E8;margin-top:2px;">surface</div></div>
+  </div>
+  <div class="clabel" style="margin-bottom:14px;">// typography system</div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:24px;margin-bottom:24px;">
+    <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#F5F0E8;margin-bottom:10px;">Playfair Display — headlines only</div>
+    <div style="font-family:'Inter',sans-serif;font-size:16px;color:#F5F0E8;margin-bottom:10px;">Inter — body copy and all UI text</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#FF4500;margin-bottom:10px;">JetBrains Mono — metrics · tags · system refs</div>
+    <div style="font-family:'Caveat',cursive;font-size:24px;color:#F5F0E8;">Caveat — accent moments only · sparingly</div>
+  </div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;">
+    <div class="clabel" style="margin:14px 0 4px;">// pre-publish checklist</div>
+    <div class="row"><div class="rl">check 1</div><div class="rv">Does this serve a founder trying to get their first 100 customers?</div></div>
+    <div class="row"><div class="rl">check 2</div><div class="rv">Is it systematic, unfiltered, or sharp — not vague inspiration dressed as insight?</div></div>
+    <div class="row"><div class="rl">check 3</div><div class="rv">Correct colors, fonts, and voice for the surface it lives on?</div></div>
+    <div class="row"><div class="rl">check 4</div><div class="rv">Would I be proud if a funded startup founder saw this today?</div></div>
+  </div>
+</div>
+
+<!-- LINKEDIN -->
+<div id="s-linkedin" class="section">
+  <div class="stag">// section 07</div>
+  <div class="stitle">LinkedIn strategy</div>
+  <div class="ssub">3 pillars · 5 posts/week · 30 min daily · Saturday batch · The Build Log newsletter on Beehiiv every Sunday.</div>
+  <div class="three-col" style="margin-bottom:24px;">
+    <div class="card"><div class="clabel">// pillar 01 · 40%</div><div class="ctitle">GTM systems</div><div class="cbody">Frameworks · playbooks · how-to carousels · systems founders can steal and implement immediately.</div></div>
+    <div class="card"><div class="clabel">// pillar 02 · 35%</div><div class="ctitle">Builder reality</div><div class="cbody">What I am building · what broke · what I learned · real numbers · no polish.</div></div>
+    <div class="card"><div class="clabel">// pillar 03 · 25%</div><div class="ctitle">Founder POV</div><div class="cbody">Contrarian takes · things founders get wrong · hot opinions backed by reasoning.</div></div>
+  </div>
+  <div class="tw" style="margin-bottom:24px;">
+    <div class="tr th-row" style="grid-template-columns:110px 120px 1fr;"><div>day</div><div>format</div><div>content</div></div>
+    <div class="tr" style="grid-template-columns:110px 120px 1fr;"><div class="td-key">Monday</div><div>Carousel</div><div>Pillar 1 — GTM system · highest reach day of the week</div></div>
+    <div class="tr" style="grid-template-columns:110px 120px 1fr;"><div class="td-key">Tuesday</div><div>Text post</div><div>Pillar 3 — founder POV · hot take · drives comments</div></div>
+    <div class="tr" style="grid-template-columns:110px 120px 1fr;"><div class="td-key">Wednesday</div><div>Lead magnet</div><div>"Comment X" format · fills DMs passively · Thursday converts best</div></div>
+    <div class="tr" style="grid-template-columns:110px 120px 1fr;"><div class="td-key">Thursday</div><div>Carousel</div><div>Pillar 2 — builder reality · building in public</div></div>
+    <div class="tr" style="grid-template-columns:110px 120px 1fr;"><div class="td-key">Friday</div><div>Text post</div><div>Pillar 1 or 2 — behind the scenes of the work</div></div>
+    <div class="tr" style="grid-template-columns:110px 120px 1fr;"><div class="td-key">Sunday</div><div>Newsletter</div><div>3-line Beehiiv issue teaser → link to full issue on Beehiiv</div></div>
+  </div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;">
+    <div class="clabel" style="margin:14px 0 4px;">// daily routine · 30 min · same sequence every day</div>
+    <div class="row"><div class="rl">min 1–10</div><div class="rv">Reply to every comment on your posts · add value · never just say thanks</div></div>
+    <div class="row"><div class="rl">min 11–20</div><div class="rv">10 targeted comments on other posts · add one insight they did not mention</div></div>
+    <div class="row"><div class="rl">min 21–25</div><div class="rv">15 connection requests with personal notes · early-stage founders only</div></div>
+    <div class="row"><div class="rl">min 26–30</div><div class="rv">5 warm DMs to engaged connections · one question · no pitch yet</div></div>
+    <div class="row"><div class="rl">silence rule</div><div class="rv rv-accent">Never make a comeback post. No announcement. No apology. Just post.</div></div>
+  </div>
+</div>
+
+<!-- WEBSITE -->
+<div id="s-website" class="section">
+  <div class="stag">// section 08</div>
+  <div class="stitle">byahmad.co</div>
+  <div class="ssub">4 pages · Next.js 14 · every page has one conversion goal · sell the person not the service on home page.</div>
+  <div class="tw" style="margin-bottom:24px;">
+    <div class="tr th-row" style="grid-template-columns:80px 100px 1fr;"><div>page</div><div>route</div><div>conversion goal</div></div>
+    <div class="tr" style="grid-template-columns:80px 100px 1fr;"><div class="td-key">Home</div><div>/</div><div>Sell the person · not the service · book a call or explore work</div></div>
+    <div class="tr" style="grid-template-columns:80px 100px 1fr;"><div class="td-key">Work</div><div>/work</div><div>Show strategic depth · build trust · natural path to contact page</div></div>
+    <div class="tr" style="grid-template-columns:80px 100px 1fr;"><div class="td-key">Blog</div><div>/blog</div><div>House The Build Log posts · capture email subscribers for Beehiiv</div></div>
+    <div class="tr" style="grid-template-columns:80px 100px 1fr;"><div class="td-key">Contact</div><div>/contact</div><div>Book free 20-minute GTM audit call via Cal.com embed</div></div>
+  </div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;">
+    <div class="clabel" style="margin:14px 0 4px;">// website operating system</div>
+    <div class="row"><div class="rl">quarterly</div><div class="rv">Review work page · update offers · confirm blog reflects current thinking · 60 minutes</div></div>
+    <div class="row"><div class="rl">tracking</div><div class="rv">Umami analytics · 3 numbers: unique visitors · booking page visits · newsletter page visits</div></div>
+    <div class="row"><div class="rl">rebuild rule</div><div class="rv">Update when content changes · rebuild only when positioning fundamentally shifts · max once per year</div></div>
+    <div class="row"><div class="rl">domain</div><div class="rv rv-accent">byahmad.co — register today. Move everything off Vercel subdomain immediately.</div></div>
+  </div>
+</div>
+
+<!-- OFFERS -->
+<div id="s-offers" class="section">
+  <div class="stag">// section 09</div>
+  <div class="stitle">Services and offers</div>
+  <div class="ssub">3 offers · ladder structure · audit to sprint to retainer · 2 retainer clients = $3,000/month goal met.</div>
+  <div class="card card-hi">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+      <div style="flex:1;"><div class="clabel">// offer 01 · entry</div><div class="ctitle">GTM Audit · 72-hour delivery</div><div class="cbody" style="margin-top:8px;">Positioning score · channel recs · 3 quick wins · 30-day action plan. Intake call → build audit → walkthrough call → upsell to Sprint.</div></div>
+      <div class="price">$500</div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+      <div style="flex:1;"><div class="clabel">// offer 02 · core</div><div class="ctitle">GTM Sprint · 2-week engagement</div><div class="cbody" style="margin-top:8px;">Complete GTM system built and handed off. Content calendar · outreach sequences · funnel map · SOPs · 30-day playbook.</div></div>
+      <div class="price">$1,000</div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+      <div style="flex:1;"><div class="clabel">// offer 03 · retainer</div><div class="ctitle">GTM Retainer · ongoing monthly</div><div class="cbody" style="margin-top:8px;">Monthly GTM management. 2 clients = $3,000/month. Maximum 3 retainer clients simultaneously.</div></div>
+      <div><div class="price">$1,500<span class="price-small">/mo</span></div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div style="margin-bottom:24px;line-height:2.4;">
+    <span class="pipeline-step">01 Prospect</span>
+    <span class="pipeline-arrow">→</span>
+    <span class="pipeline-step">02 Replied</span>
+    <span class="pipeline-arrow">→</span>
+    <span class="pipeline-step">03 Call booked</span>
+    <span class="pipeline-arrow">→</span>
+    <span class="pipeline-step">04 Proposed</span>
+    <span class="pipeline-arrow">→</span>
+    <span class="pipeline-step pipeline-step-active">05 Closed · paid</span>
+  </div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;">
+    <div class="clabel" style="margin:14px 0 4px;">// lead generation engine · daily</div>
+    <div class="row"><div class="rl">channel 1</div><div class="rv">LinkedIn cold DM · 20/day · founders posting about growth problems</div></div>
+    <div class="row"><div class="rl">channel 2</div><div class="rv">LinkedIn inbound · lead magnet posts · DM everyone who comments</div></div>
+    <div class="row"><div class="rl">channel 3</div><div class="rv">Twitter/X outreach · reply with value first · DM second</div></div>
+    <div class="row"><div class="rl">daily math</div><div class="rv">150 touchpoints/week → 3% reply → 4-5 conversations → 1 client/month</div></div>
+    <div class="row"><div class="rl">payment</div><div class="rv rv-accent">Start only after payment. 50% upfront via Payoneer. No exceptions ever.</div></div>
+  </div>
+</div>
+
+<!-- PRODUCT -->
+<div id="s-product" class="section">
+  <div class="stag">// section 10</div>
+  <div class="stitle">GTM Brief</div>
+  <div class="ssub">Your one active product. Paste your product → complete GTM strategy in 60 seconds. Freemium. $19/month paid tier.</div>
+  <div class="two-col" style="margin-bottom:24px;">
+    <div class="card"><div class="clabel">// stack</div><div class="ctitle">Next.js · Supabase · Claude API · Lemon Squeezy</div><div class="cbody">Full stack you already know. No new tools to learn. Ship in 3 weeks.</div></div>
+    <div class="card"><div class="clabel">// monetization</div><div class="ctitle">Freemium · $19/month paid</div><div class="cbody">Free: 1 brief per email address. Paid: unlimited briefs + saved history.</div></div>
+  </div>
+  <div class="tw" style="margin-bottom:24px;">
+    <div class="tr th-row" style="grid-template-columns:70px 1fr;"><div>week</div><div>build scope</div></div>
+    <div class="tr" style="grid-template-columns:70px 1fr;"><div class="td-key">Week 1</div><div>Setup · landing page · Claude API integration · email capture · free limit enforcement</div></div>
+    <div class="tr" style="grid-template-columns:70px 1fr;"><div class="td-key">Week 2</div><div>Lemon Squeezy payment · paid tier enforcement · saved history · mobile responsive</div></div>
+    <div class="tr" style="grid-template-columns:70px 1fr;"><div class="td-key">Week 3</div><div>Test with 5 real founders · fix critical bugs only · no new features · write launch content</div></div>
+    <div class="tr" style="grid-template-columns:70px 1fr;"><div class="td-key">Launch</div><div>LinkedIn · Product Hunt (Tuesday) · Reddit · Indie Hackers · DM everyone who comments</div></div>
+  </div>
+  <div style="padding:22px;border:1px solid #FF4500;border-radius:8px;">
+    <div class="clabel" style="margin-bottom:10px;">// anti-abandonment commitment</div>
+    <div style="font-size:15px;color:#F5F0E8;line-height:1.8;">You are not allowed to start any new project until GTM Brief has been live and actively marketed for a minimum of <span style="color:#FF4500;font-family:'JetBrains Mono',monospace;">30 consecutive days.</span> Not built. Not launched. <span style="color:#FF4500;font-weight:500;">Marketed. Every single day. For 30 days.</span></div>
+  </div>
+</div>
+
+<!-- OBSIDIAN -->
+<div id="s-obsidian" class="section">
+  <div class="stag">// obsidian vault</div>
+  <div class="stitle">Obsidian structure</div>
+  <div class="ssub">Your second brain. 8 folders. Daily notes. Weekly reviews. Claude-readable via Local REST API plugin.</div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:22px;margin-bottom:24px;font-family:'JetBrains Mono',monospace;line-height:2;">
+    <div style="color:#FF4500;font-size:13px;margin-bottom:8px;">byahmad-vault/</div>
+    <div class="ob-folder">├── <span class="ob-key">00 — Daily/</span> <span style="color:#F5F0E8;font-size:11px;">daily notes · templates</span></div>
+    <div class="ob-indent ob-folder">└── 2025-04-01.md · _template-daily.md</div>
+    <div class="ob-folder">├── <span class="ob-key">01 — Goals/</span> <span style="color:#F5F0E8;font-size:11px;">one file per goal</span></div>
+    <div class="ob-indent ob-folder">└── goal-01 through goal-05</div>
+    <div class="ob-folder">├── <span class="ob-key">02 — Curriculum/</span> <span style="color:#F5F0E8;font-size:11px;">one file per book</span></div>
+    <div class="ob-indent ob-folder">└── april-obviously-awesome.md · may-never-split-the-difference.md · etc</div>
+    <div class="ob-folder">├── <span class="ob-key">03 — Clients/</span> <span style="color:#F5F0E8;font-size:11px;">pipeline + prospect files</span></div>
+    <div class="ob-indent ob-folder">└── _pipeline.md · client-template.md · prospects/</div>
+    <div class="ob-folder">├── <span class="ob-key">04 — GTM Brief/</span> <span style="color:#F5F0E8;font-size:11px;">product build log</span></div>
+    <div class="ob-indent ob-folder">└── build-log.md · user-feedback.md · weekly-metrics.md</div>
+    <div class="ob-folder">├── <span class="ob-key">05 — Content/</span> <span style="color:#F5F0E8;font-size:11px;">posts + newsletter issues</span></div>
+    <div class="ob-indent ob-folder">└── post-ideas.md · published-posts.md · newsletter/issue-001.md</div>
+    <div class="ob-folder">├── <span class="ob-key">06 — Ideas/</span> <span style="color:#F5F0E8;font-size:11px;">new ideas inbox · nothing gets built from here until current project hits 30-day marketing minimum</span></div>
+    <div class="ob-indent ob-folder">└── personal-os-dashboard.md · _ideas-inbox.md</div>
+    <div class="ob-folder">├── <span class="ob-key">07 — Weekly Reviews/</span> <span style="color:#F5F0E8;font-size:11px;">Sunday 6 PM reviews</span></div>
+    <div class="ob-indent ob-folder">└── week-2025-04-07.md · _template-weekly.md</div>
+    <div class="ob-folder">└── <span class="ob-key">08 — Reference/</span> <span style="color:#F5F0E8;font-size:11px;">brand · positioning · this engine</span></div>
+    <div class="ob-indent ob-folder">└── brand-system.md · positioning-statement.md · master-gtm-engine.md</div>
+  </div>
+  <div class="tw" style="margin-bottom:24px;">
+    <div class="tr th-row" style="grid-template-columns:160px 1fr;"><div>plugin</div><div>purpose</div></div>
+    <div class="tr" style="grid-template-columns:160px 1fr;"><div class="td-key">Templater</div><div>Auto-fills date and week variables in daily and weekly templates</div></div>
+    <div class="tr" style="grid-template-columns:160px 1fr;"><div class="td-key">Calendar</div><div>Click any day to open or create that day's note instantly</div></div>
+    <div class="tr" style="grid-template-columns:160px 1fr;"><div class="td-key">Dataview</div><div>Query notes like a database · used by custom OS dashboard Claude integration later</div></div>
+    <div class="tr" style="grid-template-columns:160px 1fr;"><div class="td-key">Local REST API</div><div>Allows custom OS dashboard to read Obsidian notes via HTTP · Claude integration</div></div>
+    <div class="tr" style="grid-template-columns:160px 1fr;"><div class="td-key">Periodic Notes</div><div>Auto-creates daily and weekly notes from templates on schedule</div></div>
+  </div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;">
+    <div class="clabel" style="margin:14px 0 4px;">// daily note template — 5 sections</div>
+    <div class="row"><div class="rl">section 1</div><div class="rv">Today's one task — written before anything else in the morning</div></div>
+    <div class="row"><div class="rl">section 2</div><div class="rv">Habit checkboxes — 10 items · 5 prayers + 5 compounding habits</div></div>
+    <div class="row"><div class="rl">section 3</div><div class="rv">Win log — one real completion written at shutdown sequence</div></div>
+    <div class="row"><div class="rl">section 4</div><div class="rv">Tomorrow's one task — written before sleep · brain processes overnight</div></div>
+    <div class="row"><div class="rl">section 5</div><div class="rv">Notes — anything worth capturing · book insights · ideas · observations</div></div>
+  </div>
+</div>
+
+<!-- MASTER ENGINE -->
+<div id="s-engine" class="section">
+  <div class="stag">// section 12</div>
+  <div class="stitle">Master GTM Engine</div>
+  <div class="ssub">Every trigger. Every weekly action. Every monthly review. Every failure protocol. 2-minute health check.</div>
+
+  <div class="clabel" style="margin-bottom:12px;">// daily system health score — check at 10:30 PM shutdown</div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;margin-bottom:16px;">
+    <div class="hi"><div class="hdot"></div><div style="font-size:13px;color:#F5F0E8;">All 5 prayers ran on time today</div></div>
+    <div class="hi"><div class="hdot"></div><div style="font-size:13px;color:#F5F0E8;">4 hours of deep work completed in morning block</div></div>
+    <div class="hi"><div class="hdot"></div><div style="font-size:13px;color:#F5F0E8;">20 LinkedIn cold DMs sent</div></div>
+    <div class="hi"><div class="hdot"></div><div style="font-size:13px;color:#F5F0E8;">Curriculum reading done · Obsidian note written</div></div>
+    <div class="hi"><div class="hdot"></div><div style="font-size:13px;color:#F5F0E8;">LinkedIn post published or content batch session done</div></div>
+    <div class="hi"><div class="hdot"></div><div style="font-size:13px;color:#F5F0E8;">Pipeline moving · at least one prospect contacted today</div></div>
+    <div class="hi"><div class="hdot"></div><div style="font-size:13px;color:#F5F0E8;">Daily win logged · tomorrow's one task written</div></div>
+  </div>
+  <div style="margin-bottom:28px;">
+    <span class="status-green">7/7 = machine running</span>
+    <span class="status-yellow">5–6/7 = yellow · monitor</span>
+    <span class="status-red">below 5 = red · fix today</span>
+    <span class="status-red">2 red days = recovery protocol</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="clabel" style="margin-bottom:12px;">// all triggers — what starts each system</div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;margin-bottom:24px;">
+    <div class="row"><div class="rl">Fajr 5:15 AM</div><div class="rv">Starts the entire day machine · deep work · boot sequence · no phone until 5:30</div></div>
+    <div class="row"><div class="rl">Zuhr 1:30 PM</div><div class="rv">Hard stop morning work · transition · content block begins after lunch</div></div>
+    <div class="row"><div class="rl">Asr 5:00 PM</div><div class="rv">Hard stop content block · personal time · earned rest begins</div></div>
+    <div class="row"><div class="rl">Maghrib 6:15</div><div class="rv">Evening begins · strategic block · planning and secondary curriculum</div></div>
+    <div class="row"><div class="rl">Isha 8:00 PM</div><div class="rv">Day functionally over · wind-down begins · no new work</div></div>
+    <div class="row"><div class="rl">10:30 PM</div><div class="rv">Shutdown sequence · dashboard · win log · tomorrow's task · phone to other room</div></div>
+    <div class="row"><div class="rl">Sunday 6 PM</div><div class="rv">Weekly review · 20 min · all 5 goals · one sentence each · one action each</div></div>
+    <div class="row"><div class="rl">1st of month</div><div class="rv">MRG check · inbound count · one constraint identified · one corrective action chosen</div></div>
+    <div class="row"><div class="rl">Sat 9–11 AM</div><div class="rv">LinkedIn content batch · write all 5 posts for next week in one sitting</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="clabel" style="margin-bottom:12px;">// all weekly recurring actions</div>
+  <div class="tw" style="margin-bottom:24px;">
+    <div class="tr th-row" style="grid-template-columns:130px 80px 1fr;"><div>system</div><div>frequency</div><div>action</div></div>
+    <div class="tr" style="grid-template-columns:130px 80px 1fr;"><div class="td-key">Cold outreach</div><div>Daily</div><div>20 LinkedIn DMs + 5 warm DMs + 5 X replies = 150 touchpoints/week</div></div>
+    <div class="tr" style="grid-template-columns:130px 80px 1fr;"><div class="td-key">LinkedIn engage</div><div>Daily</div><div>10 comments + 15 connection requests + reply to all comments on posts</div></div>
+    <div class="tr" style="grid-template-columns:130px 80px 1fr;"><div class="td-key">Content publish</div><div>5x/week</div><div>Mon carousel · Tue text · Wed lead magnet · Thu carousel · Fri text</div></div>
+    <div class="tr" style="grid-template-columns:130px 80px 1fr;"><div class="td-key">Content batch</div><div>Saturday</div><div>9–11 AM · write all 5 posts for next week in one dedicated session</div></div>
+    <div class="tr" style="grid-template-columns:130px 80px 1fr;"><div class="td-key">Newsletter</div><div>Sunday</div><div>Write and publish The Build Log on Beehiiv · post teaser on LinkedIn</div></div>
+    <div class="tr" style="grid-template-columns:130px 80px 1fr;"><div class="td-key">Goals review</div><div>Sunday</div><div>6:00 PM · 20 min · one sentence per goal · one corrective action per goal</div></div>
+    <div class="tr" style="grid-template-columns:130px 80px 1fr;"><div class="td-key">Curriculum</div><div>Daily</div><div>9:00–10:30 AM · current book · one Obsidian note per session</div></div>
+    <div class="tr" style="grid-template-columns:130px 80px 1fr;"><div class="td-key">Habit audit</div><div>Monthly</div><div>1st of month · which habits ran daily · which broke · tighten environment</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="clabel" style="margin-bottom:12px;">// all monthly review triggers</div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;margin-bottom:24px;">
+    <div class="row"><div class="rl">MRG check</div><div class="rv">1st of month · compare to target · identify one constraint · choose one action</div></div>
+    <div class="row"><div class="rl">Goals</div><div class="rv">1st of month · adjust timelines if needed · never add new goals mid-month</div></div>
+    <div class="row"><div class="rl">LinkedIn</div><div class="rv">1st of month · 5 metrics: follower growth · impressions · DMs · views · best post</div></div>
+    <div class="row"><div class="rl">Habits</div><div class="rv">1st of month · which ran daily · which broke · fix environment not willpower</div></div>
+    <div class="row"><div class="rl">Offers</div><div class="rv">Quarterly · kill zero-conversion · improve delivery friction · add only after 2 clients each</div></div>
+    <div class="row"><div class="rl">Brand</div><div class="rv">Quarterly · is positioning still accurate · are inbound leads matching target profile</div></div>
+    <div class="row"><div class="rl">Website</div><div class="rv">Quarterly · update work page · offers · confirm blog reflects current thinking</div></div>
+    <div class="row"><div class="rl">Curriculum</div><div class="rv">Monthly · primary complete + applied once → unlock next month's subject</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="clabel" style="margin-bottom:12px;">// all failure recovery protocols</div>
+  <div style="border:1px solid rgba(255,69,0,0.3);border-radius:8px;padding:4px 18px;margin-bottom:24px;">
+    <div class="row"><div class="rl">Missed morning</div><div class="rv">Do not recover lost hours · next prayer is your restart trigger · keep going</div></div>
+    <div class="row"><div class="rl">Missed habit</div><div class="rv">Miss once = fine · miss twice = find root cause · miss three = full reset protocol</div></div>
+    <div class="row"><div class="rl">LinkedIn silent</div><div class="rv">No announcement · no apology · no comeback post · just post the next scheduled post</div></div>
+    <div class="row"><div class="rl">Goal off track</div><div class="rv">Check data · rewrite message or offer · never kill without 30 real data points</div></div>
+    <div class="row"><div class="rl">Curriculum late</div><div class="rv">Never restart · compress to 30 pages/day · finish before moving to next subject</div></div>
+    <div class="row"><div class="rl">New idea arrives</div><div class="rv">Write in Obsidian/06-Ideas · it waits · current project must hit 30-day marketing minimum first</div></div>
+    <div class="row"><div class="rl">Full breakdown</div><div class="rv">Re-read vision → re-read goals → re-read this engine → restart ONE habit only · not everything</div></div>
+  </div>
+
+  <div class="manifesto">
+    <div style="font-family:'Caveat',cursive;font-size:30px;color:#F5F0E8;margin-bottom:10px;">the machine runs <span style="color:#FF4500;">with or without motivation.</span></div>
+    <div style="font-size:14px;color:#F5F0E8;line-height:1.8;max-width:500px;margin:0 auto;">Triggers replace decisions. Systems replace willpower. Protocols replace shame. This is the entire design. Trust the machine.</div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="wm"><span class="wm-a" style="font-size:15px;">Ahmad</span><span class="wm-b" style="font-size:15px;margin-left:5px;">Farooq</span></div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,69,0,0.6);">master GTM engine · v1.0 · byahmad.co</div>
+</div>
+
+<script>
+function show(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nl').forEach(b => b.classList.remove('active'));
+  var t = document.getElementById('s-' + name);
+  if(t) t.classList.add('active');
+  if(btn) btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
